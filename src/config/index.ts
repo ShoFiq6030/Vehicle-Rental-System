@@ -4,7 +4,7 @@ import path from "path";
 dotenv.config({ path: path.join(process.cwd(), ".env") });
 
 const config = {
-  //   connection_str: process.env.CONNECTION_STR,
+  db_connection_str: process.env.DB_CONNECTION_STR,
   port: process.env.PORT,
   //   jwtSecret: process.env.JWT_SECRET,
 };
