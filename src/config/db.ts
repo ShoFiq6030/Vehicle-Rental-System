@@ -57,7 +57,7 @@ const initDB = async () => {
     );
   `);
   } catch (error) {
-    console.error("❌ Failed to connect to DB:", error);
+    console.error("Failed to connect to DB:", error);
     process.exit(1); // ❌ Stop the server
   }
 };
