@@ -5,5 +5,6 @@ import auth from "./../../middleware/auth";
 const router = Router();
 
 router.post("/", auth("admin"), vehicleControllers.createVehicle);
+router.get("/", vehicleControllers.getAllVehicles);
 
 export const vehicleRoutes = router;

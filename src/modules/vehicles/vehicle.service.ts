@@ -11,6 +11,7 @@ interface VehiclePayload {
   availability_status: availability_status;
 }
 
+// create vehicle service
 const createVehicle = async (payload: VehiclePayload) => {
   const {
     vehicle_name,
@@ -37,6 +38,13 @@ const createVehicle = async (payload: VehiclePayload) => {
   return result.rows[0];
 };
 
+// get all vehicle service
+const getAllVehicles = async () => {
+  const result = await pool.query(`SELECT * FROM vehicles`);
+  return result.rows;
+};
+
 export const vehicleServices = {
   createVehicle,
+  getAllVehicles,
 };

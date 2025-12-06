@@ -12,7 +12,7 @@ const initDB = async () => {
     // Test connection
     await pool.query("SELECT NOW()");
     console.log("✅ Database connected successfully");
-    
+
     // Users Table
     await pool.query(`
     CREATE TABLE IF NOT EXISTS users(
@@ -56,6 +56,15 @@ const initDB = async () => {
       CHECK (rent_end_date > rent_start_date)
     );
   `);
+    //     await pool.query(`
+    //     INSERT INTO vehicles (vehicle_name, type, registration_number, daily_rent_price, availability_status)
+    // VALUES
+    // ('Toyota Corolla', 'car', 'REG-1001', 2500.00, 'available'),
+    // ('Honda Activa', 'bike', 'REG-2002', 700.00, 'available'),
+    // ('Nissan Caravan', 'van', 'REG-3003', 3500.00, 'available'),
+    // ('Hyundai Tucson', 'suv', 'REG-4004', 4500.00, 'available'),
+    // ('Yamaha FZ V3', 'bike', 'REG-5005', 900.00, 'available');
+    // `);
   } catch (error) {
     console.error("Failed to connect to DB:", error);
     process.exit(1); // ❌ Stop the server
