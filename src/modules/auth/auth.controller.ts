@@ -7,8 +7,20 @@ const loginUser = async (req: Request, res: Response) => {
   try {
     const result = await authServices.loginUser(email, password);
     // console.log(result.rows[0]);
+    if (result === null) {
+      return res.status(401).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+    if (result === false) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid credentials",
+      });
+    }
     res.status(200).json({
-      success: false,
+      success: true,
       message: "login successful",
       data: result,
     });
