@@ -66,8 +66,60 @@ const getVehicleById = async (req: Request, res: Response) => {
   }
 };
 
+// update vehicle by id controller
+const updateVehicleById = async (req: Request, res: Response) => {
+  try {
+    const vehicleId = Number(req.params.id);
+    const existingVehicle = await vehicleServices.getVehicleById(vehicleId);
+    if (!existingVehicle) {
+      return res.status(404).json({
+        success: false,
+        message: "Vehicle not found",
+      });
+    }
+    const result = await vehicleServices.updateVehicleById(vehicleId, req.body);
+    res.status(200).json({
+      success: true,
+      message: "Vehicle updated Successfully",
+      data: result,
+    });
+
+  }catch (err: any) {
+    console.log(err);
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }}
+
+// delete vehicle by id controller 
+const deleteVehicleById = async (req: Request, res: Response) => {
+  try {
+    const vehicleId = Number(req.params.id);
+    const existingVehicle = await vehicleServices.getVehicleById(vehicleId);
+    if (!existingVehicle) {
+      return res.status(404).json({
+        success: false,
+        message: "Vehicle not found",
+      });
+    }
+    await vehicleServices.deleteVehicleById(vehicleId);
+    res.status(200).json({
+      success: true,
+      message: "Vehicle deleted Successfully",
+    });
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+}
 export const vehicleControllers = {
   createVehicle,
   getAllVehicles,
   getVehicleById,
+  updateVehicleById,
+  deleteVehicleById
 };
