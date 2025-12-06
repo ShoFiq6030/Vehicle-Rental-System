@@ -40,8 +40,34 @@ const getAllVehicles = async (req: Request, res: Response) => {
   }
 };
 
+// get vehicle by id controller
+const getVehicleById = async (req: Request, res: Response) => {
+  try {
+    const vehicleId = Number(req.params.id);
+    const result = await vehicleServices.getVehicleById(vehicleId);
+    if (!result) {
+      return res.status(404).json({
+        success: false,
+        message: "Vehicle not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Vehicle fetched Successfully",
+      data: result,
+    });
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
 
 export const vehicleControllers = {
   createVehicle,
   getAllVehicles,
+  getVehicleById,
 };
