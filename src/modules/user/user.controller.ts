@@ -1,5 +1,8 @@
 import { Request, Response } from "express";
 import { userServices } from "./user.service";
+import { bookingControllers } from "../bookings/booking.controller";
+import { bookingServices } from "../bookings/booking.service";
+import { pool } from "../../config/db";
 
 // get all user
 const getAllUsers = async (req: Request, res: Response) => {
@@ -99,6 +102,7 @@ const updateUser = async (req: Request, res: Response) => {
 // delete user controller
 const deleteUser = async (req: Request, res: Response) => {
   try {
+    // const user = req.user;
     if (req?.user?.role !== "admin") {
       return res.status(403).json({
         success: false,
@@ -108,12 +112,29 @@ const deleteUser = async (req: Request, res: Response) => {
 
     const userId = Number(req.params.userId);
     const existingUserResult = await userServices.getUser(userId);
+
     if (!existingUserResult) {
       return res.status(404).json({
         success: false,
         message: "User not found",
       });
     }
+    const getAllBookings = await pool.query(
+      `SELECT * FROM bookings WHERE customer_id = $1`,
+      [userId]
+    );
+    const result = getAllBookings.rows;
+    // console.log(result);
+    for (const booking of result) {
+      if (booking.customer_id === userId) {
+        res.status(400).json({
+          success: false,
+          message: "Cannot delete this user with existing bookings",
+        });
+        return;
+      }
+    }
+
     await userServices.deleteUser(userId);
     res.status(200).json({
       success: true,
