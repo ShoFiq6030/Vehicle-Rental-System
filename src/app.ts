@@ -4,6 +4,7 @@ import { userRoutes } from "./modules/user/user.route";
 import { authRoutes } from "./modules/auth/auth.routes";
 import cors from "cors";
 import { vehicleRoutes } from "./modules/vehicles/vehicle.route";
+import { bookingRoutes } from "./modules/bookings/booking.route";
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.get("/api/v1", (req: Request, res: Response) => {
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/vehicles", vehicleRoutes);
+app.use("/api/v1/bookings", bookingRoutes);
 
 // 404 Not Found Route (MUST be here)
 app.use((req: Request, res: Response) => {
