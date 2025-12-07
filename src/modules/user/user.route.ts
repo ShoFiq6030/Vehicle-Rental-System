@@ -5,6 +5,7 @@ import { userControllers } from "./user.controller";
 
 const router = express.Router();
 
-router.post("/signup", userControllers.createUser);
+
+// router.post("/", userControllers.createUser);
 
 export const userRoutes = router;
