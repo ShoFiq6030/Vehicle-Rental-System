@@ -122,6 +122,12 @@ const updateBookingById = async (
       `UPDATE bookings SET status = $1 WHERE id = $2 RETURNING *`,
       [payload.status, bookingId]
     );
+    const updateVehicleStatus = await pool.query(
+      `UPDATE vehicles SET availability_status = $1 WHERE id = $2 RETURNING availability_status
+      `,
+      ["available", existingBookingResult.rows[0].vehicle_id]
+    );
+    // console.log(updateVehicleStatus);
     return updatedBooking.rows[0];
   }
 };
