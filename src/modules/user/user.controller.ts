@@ -1,7 +1,104 @@
 import { Request, Response } from "express";
 import { userServices } from "./user.service";
 
+// get all user
+const getAllUsers = async (req: Request, res: Response) => {
+  try {
+    const result = await userServices.getAllUsers();
+    res.status(200).json({
+      success: true,
+      message: "Users fetched successfully",
+      length: result.length,
+      data: result,
+    });
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
 
+// get user by id controller
+const getUser = async (req: Request, res: Response) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const userId = Number(req.params.userId);
+    const reqUserId = Number(req.user.id);
+
+    if (userId !== reqUserId && req.user.role !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Forbidden: You can only access your own data",
+      });
+    }
+
+    const result = await userServices.getUser(userId);
+    if (!result) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+    res.status(200).json({
+      success: true,
+      message: "User fetched successfully",
+      data: result,
+    });
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
+
+// update user controller
+const updateUser = async (req: Request, res: Response) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const userId = Number(req.params.userId);
+    const reqUserId = Number(req.user.id);
+    if (userId !== reqUserId && req.user.role !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Forbidden: You can only update your own data",
+      });
+    }
+
+    const existingUserResult = await userServices.getUser(userId);
+    if (!existingUserResult) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+    
+    const result = await userServices.updateUser(userId, req.body);
+    res.status(200).json({
+      success: true,
+      message: "User updated successfully",
+      data: result,
+    });
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
 
 export const userControllers = {
+  getAllUsers,
+  updateUser,
+  getUser,
+ 
 };
