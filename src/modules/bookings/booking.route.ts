@@ -8,5 +8,7 @@ const router = Router();
 router.post("/", auth(), bookingControllers.createBooking);
 // Get All Bookings
 router.get("/", auth(), bookingControllers.getAllBookings);
+// update booking 
+router.put("/:bookingId", auth(), bookingControllers.updateBookingById);
 
 export const bookingRoutes = router;

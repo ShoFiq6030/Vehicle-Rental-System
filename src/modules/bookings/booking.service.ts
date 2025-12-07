@@ -1,7 +1,7 @@
 import { pool } from "../../config/db";
 import { BookingPayload } from "./booking.type";
 
-// create booking service 
+// create booking service
 const createBooking = async (payload: BookingPayload) => {
   const { customer_id, vehicle_id, rent_start_date, rent_end_date } = payload;
   let status = "active";
@@ -83,9 +83,51 @@ const getAllBookings = async (user: any) => {
   return result.rows;
 };
 
+// update booking by id service
+const updateBookingById = async (
+  bookingId: number,
+  userRole: string,
+  payload: { status: string }
+) => {
+  const existingBookingResult = await pool.query(
+    `SELECT * FROM bookings WHERE id = $1`,
+    [bookingId]
+  );
+  if (existingBookingResult.rows.length === 0) {
+    throw new Error("Booking not found");
+  }
 
+  // console.log(userRole);
+
+  if (userRole === "admin") {
+    const updatedBooking = await pool.query(
+      `UPDATE bookings SET status = $1 WHERE id = $2 RETURNING *
+      `,
+      [payload.status, bookingId]
+    );
+    const updateVehicleStatus = await pool.query(
+      `UPDATE vehicles SET availability_status = $1 WHERE id = $2 RETURNING availability_status
+      `,
+      ["available", existingBookingResult.rows[0].vehicle_id]
+    );
+
+    return {
+      ...updatedBooking.rows[0],
+      vehicle: {
+        availability_status: updateVehicleStatus.rows[0].availability_status,
+      },
+    };
+  } else {
+    const updatedBooking = await pool.query(
+      `UPDATE bookings SET status = $1 WHERE id = $2 RETURNING *`,
+      [payload.status, bookingId]
+    );
+    return updatedBooking.rows[0];
+  }
+};
 
 export const bookingServices = {
   createBooking,
   getAllBookings,
+  updateBookingById,
 };

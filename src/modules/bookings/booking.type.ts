@@ -1,3 +1,4 @@
+
 export interface BookingPayload {
   customer_id: number;
   vehicle_id: number;
