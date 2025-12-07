@@ -2,7 +2,7 @@ import cron from "node-cron";
 import { pool } from "./db";
 
 // This runs every 5 minutes
-cron.schedule("*/5 * * * *", async () => {
+cron.schedule("*/1 * * * *", async () => {
   try {
     // Update bookings that ended but still active
     const result = await pool.query(`

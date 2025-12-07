@@ -126,10 +126,10 @@ const deleteUser = async (req: Request, res: Response) => {
     const result = getAllBookings.rows;
     // console.log(result);
     for (const booking of result) {
-      if (booking.customer_id === userId) {
+      if (booking.customer_id === userId && booking.status === "active") {
         res.status(400).json({
           success: false,
-          message: "Cannot delete this user with existing bookings",
+          message: "Cannot delete this user with existing active bookings",
         });
         return;
       }
