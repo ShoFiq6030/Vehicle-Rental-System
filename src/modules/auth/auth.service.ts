@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import config from "../../config";
 import { CreateUserPayload } from "./auth.types";
 
-// signup service 
+// signup service
 const createUser = async (payload: CreateUserPayload) => {
   const { name, role, email, password, phone } = payload;
 
@@ -18,7 +18,7 @@ const createUser = async (payload: CreateUserPayload) => {
   return result.rows[0];
 };
 
-// login service 
+// login service
 const loginUser = async (email: string, password: string) => {
   // console.log({ email });
   const result = await pool.query(`SELECT * FROM users WHERE email=$1`, [
@@ -39,7 +39,13 @@ const loginUser = async (email: string, password: string) => {
   }
 
   const token = jwt.sign(
-    { name: user.name, email: user.email, role: user.role,phone:user.phone },
+    {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      phone: user.phone,
+    },
     config.jwtSecret as string,
     {
       expiresIn: "7d",
@@ -52,5 +58,5 @@ const loginUser = async (email: string, password: string) => {
 
 export const authServices = {
   loginUser,
-  createUser
+  createUser,
 };
