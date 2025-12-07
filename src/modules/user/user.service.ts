@@ -2,7 +2,7 @@ import { pool } from "../../config/db";
 import bcrypt from "bcryptjs";
 import { CreateUserPayload } from "../auth/auth.types";
 
-// get all user service 
+// get all user service
 const getAllUsers = async () => {
   const result = await pool.query(
     `SELECT id, name, role, email, phone FROM users`
@@ -10,7 +10,7 @@ const getAllUsers = async () => {
   return result.rows;
 };
 
-// get user service 
+// get user service
 const getUser = async (userId: number) => {
   const result = await pool.query(
     `SELECT id, name, role, email, phone FROM users WHERE id=$1`,
@@ -19,7 +19,7 @@ const getUser = async (userId: number) => {
   return result.rows[0];
 };
 
-// update user service 
+// update user service
 const updateUser = async (
   userId: number,
   payload: Partial<CreateUserPayload>
@@ -49,11 +49,23 @@ const updateUser = async (
     ]
   );
   return result.rows[0];
+};
 
+// delete user service
+const deleteUser = async (userId: number) => {
+  const existingUserResult = await pool.query(
+    `SELECT * FROM users WHERE id = $1`,
+    [userId]
+  );
+  if (existingUserResult.rows.length === 0) {
+    throw new Error("User not found");
+  }
+  await pool.query(`DELETE FROM users WHERE id = $1`, [userId]);
 };
 
 export const userServices = {
   getAllUsers,
   updateUser,
-  getUser
+  getUser,
+  deleteUser,
 };
