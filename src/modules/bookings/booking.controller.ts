@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { bookingServices } from "./booking.service";
 import { vehicleServices } from "../vehicles/vehicle.service";
+import { checkBookingsStatus } from "../../utils/checkBookingsStatus";
 
 // create booking controller
 const createBooking = async (req: Request, res: Response) => {
@@ -35,6 +36,7 @@ const createBooking = async (req: Request, res: Response) => {
 const getAllBookings = async (req: Request, res: Response) => {
   try {
     const user = req.user;
+    await checkBookingsStatus();
     const result = await bookingServices.getAllBookings(user);
 
     res.status(200).json({
@@ -74,8 +76,7 @@ const updateBookingById = async (req: Request, res: Response) => {
         message: "Booking cancelled  Successfully",
         data: result,
       });
-    }
-    else {
+    } else {
       res.status(200).json({
         success: true,
         message: "Booking marked as returned. Vehicle is now available",
