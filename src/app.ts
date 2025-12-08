@@ -17,7 +17,7 @@ app.use(cors());
 initDB();
 
 //test route
-app.get("/api/v1", (req: Request, res: Response) => {
+app.get("/", (req: Request, res: Response) => {
   res.send("Hello From Vehicle Rental System's API!");
 });
 //all routes
